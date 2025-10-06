@@ -23,10 +23,6 @@
         </Tab>
     </TabBar>
 
-    <!-- Secondary routes -->
-    <Shell.RouteHost>
-        <ShellContent Route="BookingPage" ContentTemplate="{DataTemplate pages:BookingPage}" />
-        <ShellContent Route="BookingConfirmationPage" ContentTemplate="{DataTemplate pages:BookingConfirmationPage}" />
-    </Shell.RouteHost>
+    <!-- Secondary routes are registered in AppShell.xaml.cs -->
 
 </Shell>
