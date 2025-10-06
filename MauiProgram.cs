@@ -16,6 +16,12 @@ public static class MauiProgram
 			});
 
 		// DI registrations
+		builder.Services.AddSingleton(new AllSet.Services.GoogleCalendarOptions
+		{
+			CalendarId = "REPLACE_WITH_CALENDAR_ID",
+			ServiceAccountAssetPath = "Resources/Raw/google-service-account.json",
+			ImpersonateUser = null
+		});
 		builder.Services.AddSingleton<AllSet.Services.IGoogleCalendarService, AllSet.Services.GoogleCalendarService>();
 		builder.Services.AddTransient<AllSet.ViewModels.CalendarViewModel>();
 		builder.Services.AddTransient<AllSet.ViewModels.BookingViewModel>();

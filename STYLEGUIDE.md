@@ -40,4 +40,13 @@ This app uses a centralized design system inspired by the Untitled UI kit.
 2. Prefer composing tokens from `Colors.xaml`, `Type.xaml`, and `Spacing.xaml`.
 3. Avoid setting raw values directly in pages.
 
+## Google Calendar setup
+- Create a Google Cloud project and enable the Calendar API.
+- Create a Service Account and download the JSON key. Replace placeholder values in `Resources/Raw/google-service-account.json` or supply your own asset path in `GoogleCalendarOptions`.
+- Share the target Google Calendar with the service account email with appropriate permissions.
+- Set `CalendarId` in DI config in `MauiProgram.cs` (e.g., a calendar email or `primary`).
+- For Workspace domain-wide delegation, set `ImpersonateUser` to a user who has access to the calendar.
+
+See also: `docs/GOOGLE_CALENDAR_SETUP.md` for full step-by-step instructions.
+
 

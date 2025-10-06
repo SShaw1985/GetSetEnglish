@@ -54,6 +54,8 @@
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.0" />
+		<PackageReference Include="Google.Apis.Calendar.v3" Version="1.68.0.3529" />
+		<PackageReference Include="Google.Apis.Auth" Version="1.68.0" />
 	</ItemGroup>
 
 </Project>
