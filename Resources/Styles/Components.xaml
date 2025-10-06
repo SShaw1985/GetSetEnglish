@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+	<!-- Buttons -->
+	<Style x:Key="Button.Primary" TargetType="Button">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource PrimaryDarkText}}" />
+		<Setter Property="FontFamily" Value="{StaticResource FontFamilySansSemibold}" />
+		<Setter Property="FontSize" Value="{StaticResource FontSize-md}" />
+		<Setter Property="CornerRadius" Value="{StaticResource Radius-md}" />
+		<Setter Property="Padding" Value="{StaticResource Space-4}" />
+		<Setter Property="MinimumHeightRequest" Value="44" />
+		<Setter Property="MinimumWidthRequest" Value="44" />
+		<Setter Property="VisualStateManager.VisualStateGroups">
+			<VisualStateGroupList>
+				<VisualStateGroup x:Name="CommonStates">
+					<VisualState x:Name="Normal" />
+					<VisualState x:Name="Disabled">
+						<VisualState.Setters>
+							<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
+							<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
+						</VisualState.Setters>
+					</VisualState>
+				</VisualStateGroup>
+			</VisualStateGroupList>
+		</Setter>
+	</Style>
+
+	<Style x:Key="Button.Secondary" TargetType="Button" BasedOn="{StaticResource Button.Primary}">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Gray800}}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+	</Style>
+
+	<Style x:Key="Button.Tertiary" TargetType="Button" BasedOn="{StaticResource Button.Primary}">
+		<Setter Property="BackgroundColor" Value="Transparent" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+	</Style>
+
+	<!-- Inputs -->
+	<Style x:Key="Entry.Filled" TargetType="Entry">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
+		<Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}" />
+		<Setter Property="FontFamily" Value="{StaticResource FontFamilySans}" />
+		<Setter Property="FontSize" Value="{StaticResource FontSize-md}" />
+		<Setter Property="HeightRequest" Value="44" />
+		<Setter Property="Margin" Value="{StaticResource Space-2}" />
+		<Setter Property="Keyboard" Value="Chat" />
+	</Style>
+
+	<Style x:Key="Editor.Filled" TargetType="Editor">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
+		<Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}" />
+		<Setter Property="FontFamily" Value="{StaticResource FontFamilySans}" />
+		<Setter Property="FontSize" Value="{StaticResource FontSize-md}" />
+		<Setter Property="Margin" Value="{StaticResource Space-2}" />
+	</Style>
+
+	<!-- Cards -->
+	<Style x:Key="Card" TargetType="Frame">
+		<Setter Property="CornerRadius" Value="{StaticResource Radius-lg}" />
+		<Setter Property="Padding" Value="{StaticResource Space-4}" />
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}" />
+		<Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray800}}" />
+	</Style>
+
+	<!-- Text shortcuts  -->
+	<Style x:Key="Text.Display" TargetType="Label" BasedOn="{StaticResource TextStyle.Display}" />
+	<Style x:Key="Text.Heading" TargetType="Label" BasedOn="{StaticResource TextStyle.Heading}" />
+	<Style x:Key="Text.Subheading" TargetType="Label" BasedOn="{StaticResource TextStyle.Subheading}" />
+	<Style x:Key="Text.Body" TargetType="Label" BasedOn="{StaticResource TextStyle.Body}" />
+	<Style x:Key="Text.Small" TargetType="Label" BasedOn="{StaticResource TextStyle.Small}" />
+	<Style x:Key="Text.Caption" TargetType="Label" BasedOn="{StaticResource TextStyle.Caption}" />
+
+</ResourceDictionary>
+

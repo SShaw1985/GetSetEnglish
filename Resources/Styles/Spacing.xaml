@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+	<!-- Spacing scale based on Untitled UI 4/8 multiples -->
+	<Thickness x:Key="Space-0">0</Thickness>
+	<Thickness x:Key="Space-1">4</Thickness>
+	<Thickness x:Key="Space-2">8</Thickness>
+	<Thickness x:Key="Space-3">12</Thickness>
+	<Thickness x:Key="Space-4">16</Thickness>
+	<Thickness x:Key="Space-5">20</Thickness>
+	<Thickness x:Key="Space-6">24</Thickness>
+	<Thickness x:Key="Space-7">28</Thickness>
+	<Thickness x:Key="Space-8">32</Thickness>
+	<Thickness x:Key="Space-10">40</Thickness>
+	<Thickness x:Key="Space-12">48</Thickness>
+	<Thickness x:Key="Space-16">64</Thickness>
+	<Thickness x:Key="Space-20">80</Thickness>
+	<Thickness x:Key="Space-24">96</Thickness>
+
+	<!-- Corner radius tokens -->
+	<x:Int32 x:Key="Radius-none">0</x:Int32>
+	<x:Int32 x:Key="Radius-sm">6</x:Int32>
+	<x:Int32 x:Key="Radius-md">8</x:Int32>
+	<x:Int32 x:Key="Radius-lg">12</x:Int32>
+	<x:Int32 x:Key="Radius-xl">16</x:Int32>
+	<x:Int32 x:Key="Radius-2xl">24</x:Int32>
+
+	<!-- Elevation tokens (shadows approximate) -->
+	<Style x:Key="Elevation.0" TargetType="Shadow">
+		<Setter Property="Radius" Value="0" />
+		<Setter Property="Opacity" Value="0" />
+		<Setter Property="Offset" Value="0,0" />
+	</Style>
+	<Style x:Key="Elevation.1" TargetType="Shadow">
+		<Setter Property="Radius" Value="8" />
+		<Setter Property="Opacity" Value="0.07" />
+		<Setter Property="Offset" Value="0,2" />
+	</Style>
+	<Style x:Key="Elevation.2" TargetType="Shadow">
+		<Setter Property="Radius" Value="12" />
+		<Setter Property="Opacity" Value="0.09" />
+		<Setter Property="Offset" Value="0,4" />
+	</Style>
+	<Style x:Key="Elevation.3" TargetType="Shadow">
+		<Setter Property="Radius" Value="16" />
+		<Setter Property="Opacity" Value="0.11" />
+		<Setter Property="Offset" Value="0,8" />
+	</Style>
+
+</ResourceDictionary>
+
