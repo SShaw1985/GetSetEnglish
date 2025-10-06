@@ -15,6 +15,17 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
 
+		// DI registrations
+		builder.Services.AddSingleton<AllSet.Services.IGoogleCalendarService, AllSet.Services.GoogleCalendarService>();
+		builder.Services.AddTransient<AllSet.ViewModels.CalendarViewModel>();
+		builder.Services.AddTransient<AllSet.ViewModels.BookingViewModel>();
+		builder.Services.AddTransient<AllSet.ViewModels.BookingConfirmationViewModel>();
+		builder.Services.AddTransient<AllSet.ViewModels.MyBookingsViewModel>();
+		builder.Services.AddTransient<AllSet.Pages.CalendarPage>();
+		builder.Services.AddTransient<AllSet.Pages.BookingPage>();
+		builder.Services.AddTransient<AllSet.Pages.BookingConfirmationPage>();
+		builder.Services.AddTransient<AllSet.Pages.MyBookingsPage>();
+
 #if DEBUG
 		builder.Logging.AddDebug();
 #endif

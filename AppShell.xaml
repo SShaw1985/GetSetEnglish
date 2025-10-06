@@ -3,13 +3,30 @@
     x:Class="AllSet.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:AllSet"
-    Shell.FlyoutBehavior="Flyout"
+    xmlns:pages="clr-namespace:AllSet.Pages"
+    Shell.FlyoutBehavior="Disabled"
     Title="AllSet">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <!-- Tabs for primary navigation -->
+    <TabBar>
+        <Tab Title="Calendar">
+            <ShellContent
+                Title="Calendar"
+                ContentTemplate="{DataTemplate pages:CalendarPage}"
+                Route="CalendarPage" />
+        </Tab>
+        <Tab Title="My Bookings">
+            <ShellContent
+                Title="My Bookings"
+                ContentTemplate="{DataTemplate pages:MyBookingsPage}"
+                Route="MyBookingsPage" />
+        </Tab>
+    </TabBar>
+
+    <!-- Secondary routes -->
+    <Shell.RouteHost>
+        <ShellContent Route="BookingPage" ContentTemplate="{DataTemplate pages:BookingPage}" />
+        <ShellContent Route="BookingConfirmationPage" ContentTemplate="{DataTemplate pages:BookingConfirmationPage}" />
+    </Shell.RouteHost>
 
 </Shell>

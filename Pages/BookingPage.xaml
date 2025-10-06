@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AllSet.Pages.BookingPage"
+             Title="Book Lesson">
+
+	<VerticalStackLayout Padding="16" Spacing="12">
+		<Label Style="{StaticResource Text.Subheading}" Text="Confirm your booking" />
+		<Label Text="{Binding SelectedSlot.Display}" Style="{StaticResource Text.Body}" />
+		<Entry Style="{StaticResource Entry.Filled}" Placeholder="Student name" Text="{Binding StudentName}" />
+		<Entry Style="{StaticResource Entry.Filled}" Placeholder="Notes (optional)" Text="{Binding Notes}" />
+		<Button Text="Confirm" Style="{StaticResource Button.Primary}" Command="{Binding ConfirmCommand}" />
+	</VerticalStackLayout>
+
+</ContentPage>
+

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AllSet.Pages.MyBookingsPage"
+             Title="My Bookings">
+
+	<VerticalStackLayout Padding="16" Spacing="12">
+		<Label Style="{StaticResource Text.Heading}" Text="Upcoming lessons" />
+		<CollectionView ItemsSource="{Binding Bookings}">
+			<CollectionView.ItemTemplate>
+				<DataTemplate>
+					<Frame Style="{StaticResource Card}">
+						<Label Text="{Binding Display}" Style="{StaticResource Text.Body}" />
+					</Frame>
+				</DataTemplate>
+			</CollectionView.ItemTemplate>
+		</CollectionView>
+	</VerticalStackLayout>
+
+</ContentPage>
+
