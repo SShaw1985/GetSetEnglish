@@ -9,7 +9,7 @@ namespace AllSet.Services
     public interface IGoogleCalendarService
     {
         Task<IReadOnlyList<CalendarSlot>> GetAvailableSlotsAsync(DateTime from, DateTime to, CancellationToken ct = default);
-        Task<string> CreateBookingAsync(CalendarSlot slot, string studentName, string? notes, CancellationToken ct = default);
+        Task<string> CreateBookingAsync(CalendarSlot slot, string studentName, string? notes, string? attendeeEmail = null, CancellationToken ct = default);
         Task<IReadOnlyList<Booking>> GetMyBookingsAsync(CancellationToken ct = default);
     }
 
@@ -157,20 +157,61 @@ namespace AllSet.Services
             return potentialSlot.Start < bookedSlot.End && potentialSlot.End > bookedSlot.Start;
         }
 
-        public async Task<string> CreateBookingAsync(CalendarSlot slot, string studentName, string? notes, CancellationToken ct = default)
+        public async Task<string> CreateBookingAsync(CalendarSlot slot, string studentName, string? notes, string? attendeeEmail = null, CancellationToken ct = default)
         {
             try
             {
                 using var service = await CreateClientAsync(ct);
+                
+                // Create attendees list
+                var attendees = new List<EventAttendee>();
+                
+                // Add the service account as an attendee (organizer)
+                if (!string.IsNullOrWhiteSpace(options.ImpersonateUser))
+                {
+                    attendees.Add(new EventAttendee
+                    {
+                        Email = options.ImpersonateUser,
+                        DisplayName = "Teacher",
+                        Organizer = true
+                    });
+                }
+                
+                // Add the student as an attendee if email is provided
+                if (!string.IsNullOrWhiteSpace(attendeeEmail))
+                {
+                    attendees.Add(new EventAttendee
+                    {
+                        Email = attendeeEmail,
+                        DisplayName = studentName,
+                        ResponseStatus = "needsAction" // Student needs to respond
+                    });
+                }
+                
                 var newEvent = new Event
                 {
                     Summary = $"Lesson with {studentName}",
                     Description = notes,
                     Start = new EventDateTime { DateTime = slot.Start },
                     End = new EventDateTime { DateTime = slot.End },
+                    Attendees = attendees,
+                    // Set reminders for both attendees
+                    Reminders = new Event.RemindersData
+                    {
+                        UseDefault = false,
+                        Overrides = new List<EventReminder>
+                        {
+                            new EventReminder { Method = "email", Minutes = 24 * 60 }, // 24 hours before
+                            new EventReminder { Method = "popup", Minutes = 15 } // 15 minutes before
+                        }
+                    }
                 };
 
                 var insertReq = service.Events.Insert(newEvent, options.CalendarId);
+                
+                // Send notifications to attendees
+                insertReq.SendNotifications = true;
+                
                 var created = await insertReq.ExecuteAsync(ct);
                 return created.Id ?? string.Empty;
             }

@@ -8,6 +8,7 @@
 		<Label Style="{StaticResource Text.Subheading}" Text="Confirm your booking" />
 		<Label Text="{Binding SelectedSlot.Display}" Style="{StaticResource Text.Body}" />
 		<Entry Style="{StaticResource Entry.Filled}" Placeholder="Student name" Text="{Binding StudentName}" />
+		<Entry Style="{StaticResource Entry.Filled}" Placeholder="Email address *" Text="{Binding StudentEmail}" Keyboard="Email" />
 		<Entry Style="{StaticResource Entry.Filled}" Placeholder="Notes (optional)" Text="{Binding Notes}" />
 		<Button Text="Confirm" Style="{StaticResource Button.Primary}" Command="{Binding ConfirmCommand}" />
 	</VerticalStackLayout>
