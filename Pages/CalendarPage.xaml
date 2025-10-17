@@ -6,6 +6,48 @@
 
 	<VerticalStackLayout Padding="16" Spacing="12">
 		<Label Style="{StaticResource Text.Heading}" Text="Select a time" />
+		
+		<!-- Custom Calendar -->
+		<Frame Style="{StaticResource Card}" Padding="12">
+			<VerticalStackLayout Spacing="8">
+				<!-- Month Navigation -->
+				<Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto">
+					<Button Grid.Column="0" Text="‹" Command="{Binding PreviousMonthCommand}" Style="{StaticResource Button.Secondary}" />
+					<Label Grid.Column="1" Text="{Binding CurrentMonthYear}" Style="{StaticResource Text.Heading}" HorizontalOptions="Center" />
+					<Button Grid.Column="2" Text="›" Command="{Binding NextMonthCommand}" Style="{StaticResource Button.Secondary}" />
+				</Grid>
+				
+				<!-- Day Headers -->
+				<Grid ColumnDefinitions="*,*,*,*,*,*,*" RowDefinitions="Auto">
+					<Label Grid.Column="0" Text="Sun" Style="{StaticResource Text.Caption}" HorizontalOptions="Center" />
+					<Label Grid.Column="1" Text="Mon" Style="{StaticResource Text.Caption}" HorizontalOptions="Center" />
+					<Label Grid.Column="2" Text="Tue" Style="{StaticResource Text.Caption}" HorizontalOptions="Center" />
+					<Label Grid.Column="3" Text="Wed" Style="{StaticResource Text.Caption}" HorizontalOptions="Center" />
+					<Label Grid.Column="4" Text="Thu" Style="{StaticResource Text.Caption}" HorizontalOptions="Center" />
+					<Label Grid.Column="5" Text="Fri" Style="{StaticResource Text.Caption}" HorizontalOptions="Center" />
+					<Label Grid.Column="6" Text="Sat" Style="{StaticResource Text.Caption}" HorizontalOptions="Center" />
+				</Grid>
+				
+				<!-- Calendar Grid -->
+				<CollectionView ItemsSource="{Binding CalendarDays}" ItemsLayout="VerticalGrid, 7">
+					<CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Button Text="{Binding DayNumber}" 
+									Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DaySelectedCommand}" 
+									CommandParameter="{Binding .}"
+									BackgroundColor="{Binding ., Converter={StaticResource CalendarDateStyleConverter}}"
+									TextColor="{Binding ., Converter={StaticResource CalendarDateTextColorConverter}}"
+									FontAttributes="{Binding ., Converter={StaticResource CalendarDateFontAttributesConverter}}"
+									Margin="2" 
+									HeightRequest="40" />
+                        </DataTemplate>
+					</CollectionView.ItemTemplate>
+				</CollectionView>
+			</VerticalStackLayout>
+		</Frame>
+		
+		<!-- Time Slots List -->
+		<Label Text="{Binding SelectedDate, StringFormat='Available slots for {0:dddd, MMMM dd}'}" Style="{StaticResource Text.Subheading}" />
 		<CollectionView x:Name="SlotsList" SelectionMode="Single" ItemsSource="{Binding AvailableSlots}">
 			<CollectionView.ItemTemplate>
 				<DataTemplate>

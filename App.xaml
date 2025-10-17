@@ -2,6 +2,7 @@
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:AllSet"
+             xmlns:converters="clr-namespace:AllSet.Converters"
              x:Class="AllSet.App">
     <Application.Resources>
         <ResourceDictionary>
@@ -12,6 +13,11 @@
                 <ResourceDictionary Source="Resources/Styles/Components.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            
+            <!-- Calendar Converters -->
+            <converters:CalendarDateStyleConverter x:Key="CalendarDateStyleConverter" />
+            <converters:CalendarDateTextColorConverter x:Key="CalendarDateTextColorConverter" />
+            <converters:CalendarDateFontAttributesConverter x:Key="CalendarDateFontAttributesConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

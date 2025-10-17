@@ -17,5 +17,16 @@ namespace AllSet
         public string? Notes { get; set; }
         public string Display => $"{Slot.Display} · {StudentName}";
     }
+
+    public sealed class CalendarDay : ViewModelBase
+    {
+        public DateTime Date { get; set; }
+        public bool IsSelected { get; set; }
+        public bool IsToday { get; set; }
+        public bool IsCurrentMonth { get; set; }
+        public bool HasSlots { get; set; }
+        public string DayNumber => Date.Day.ToString();
+        public string DayName => Date.ToString("ddd");
+    }
 }
 

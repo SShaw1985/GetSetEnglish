@@ -23,7 +23,7 @@ namespace AllSet.ViewModels
             if (query.TryGetValue("slot", out var s) && s is CalendarSlot cs)
             {
                 SelectedSlot = cs;
-                RaisePropertyChanged(nameof(SelectedSlot));
+                // Fody will automatically raise PropertyChanged for SelectedSlot
             }
         }
 
@@ -35,5 +35,6 @@ namespace AllSet.ViewModels
         }
     }
 }
+
 
 

@@ -4,8 +4,7 @@ namespace AllSet.ViewModels
 {
     public sealed class BookingConfirmationViewModel : AllSet.ViewModelBase, IQueryAttributable
     {
-        private string confirmationMessage = string.Empty;
-        public string ConfirmationMessage { get => confirmationMessage; set { confirmationMessage = value; RaisePropertyChanged(); } }
+        public string ConfirmationMessage { get; set; } = string.Empty;
         public ICommand BackCommand { get; }
 
         public BookingConfirmationViewModel()
@@ -22,5 +21,6 @@ namespace AllSet.ViewModels
         }
     }
 }
+
 
 

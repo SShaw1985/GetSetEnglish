@@ -18,7 +18,7 @@ public static class MauiProgram
 		// DI registrations
 		builder.Services.AddSingleton(new AllSet.Services.GoogleCalendarOptions
 		{
-			CalendarId = "REPLACE_WITH_CALENDAR_ID",
+			CalendarId = "allset-calendar-sa@rock-web-474507-v8.iam.gserviceaccount.com",
 			ServiceAccountAssetPath = "Resources/Raw/google-service-account.json",
 			ImpersonateUser = null
 		});
